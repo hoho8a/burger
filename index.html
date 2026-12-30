@@ -61,6 +61,21 @@ dialog button{margin:4px}
 #reset:hover,#pick:hover{color:#fff;background:rgba(255,255,255,.1)}
 #history{margin-bottom:48px}
 </style>
+<style>
+/* 발표화면(가로): 왼쪽 안내와 버튼, 오른쪽 큰 카드 */
+@media (min-aspect-ratio:1/1){
+body{display:grid;height:100vh;min-height:0;overflow:hidden;padding:3vh 4vw;column-gap:4vw;row-gap:4vh;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". card" "title card" "info card" "go card" "log card";align-items:center;justify-items:center}
+h1{grid-area:title;font-size:clamp(28px,5.5vw,120px);line-height:1.2;word-break:keep-all}
+#info{grid-area:info;font-size:clamp(18px,2.3vw,48px)}
+body>div:has(>#start){grid-area:go}
+#start{font-size:clamp(26px,3.4vw,72px);min-width:18vw}
+#history{grid-area:log;align-self:start;margin:0;max-height:100%;overflow:auto;font-size:clamp(14px,1.3vw,26px)}
+#card{grid-area:card;grid-row:1/-1;height:min(92vh,80vw);min-height:0;max-width:none}
+#card .name{font-size:clamp(28px,6vh,90px)}
+.count{font-size:32vh}
+.drum{max-height:36vh}
+}
+</style>
 </head>
 <body>
 <div class="beam a"></div><div class="beam b"></div><div id="flash"></div>
